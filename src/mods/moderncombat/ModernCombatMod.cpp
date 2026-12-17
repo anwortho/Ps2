@@ -244,7 +244,7 @@ void ModernCombatMod::triggerMaceSmash(PlayerState &state, EntityPlayer *player,
 void ModernCombatMod::updateElytraGlide(PlayerState &state, EntityPlayer *player, bool glideHeld, bool wearingElytra)
 {
     const bool wantsGlide = wearingElytra || glideHeld;
-    const bool canGlide = !player->onGround && !player->inWater &&
+    const bool canGlide = !player->onGround && !player->isInWater() &&
                           (player->motionY < -0.06) &&
                           (state.wasGliding || player->fallDistance > 0.55f);
 
@@ -402,7 +402,7 @@ void ModernCombatMod::updatePlayer(int index, EntityPlayer *player, World *world
         return;
     }
 
-    if (player->onGround || player->inWater)
+    if (player->onGround || player->isInWater())
         state.maceTriggeredThisFall = false;
 
     bool windComboNow = false;
@@ -457,7 +457,7 @@ void ModernCombatMod::updatePlayer(int index, EntityPlayer *player, World *world
     state.windComboWasPressed = windComboNow;
 
     // 4. Mace Smash (height + speed scaling, sky launch on hit)
-    const bool fallingFast = !player->onGround && !player->inWater &&
+    const bool fallingFast = !player->onGround && !player->isInWater() &&
                              player->motionY < -0.05 && player->fallDistance >= 1.5f;
     if (fallingFast && !state.maceTriggeredThisFall && state.maceCooldownTicks == 0 &&
         (swingAttack || maceSlamPressed))
