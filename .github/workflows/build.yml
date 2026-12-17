@@ -31,6 +31,14 @@ jobs:
       - name: Install build tools
         run: sudo apt update && sudo apt install -y ninja-build ccache
 
+      - name: Fetch missing submodules for PS2
+        run: |
+          rm -rf external/mbedtls external/zlib external/stb external/quirc
+          git clone --depth 1 --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
+          git clone --depth 1 https://github.com/madler/zlib.git external/zlib
+          git clone --depth 1 https://github.com/nothings/stb.git external/stb
+          git clone --depth 1 https://github.com/dlbeer/quirc.git external/quirc
+
       - name: Cache ccache
         uses: actions/cache@v6
         with:
@@ -667,6 +675,14 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y ninja-build ccache \
+
+      - name: Fetch missing submodules for PS2
+        run: |
+          rm -rf external/mbedtls external/zlib external/stb external/quirc
+          git clone --depth 1 --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
+          git clone --depth 1 https://github.com/madler/zlib.git external/zlib
+          git clone --depth 1 https://github.com/nothings/stb.git external/stb
+          git clone --depth 1 https://github.com/dlbeer/quirc.git external/quirc
             libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \
             libxinerama-dev libxss-dev libxtst-dev libasound2-dev
 
@@ -757,6 +773,14 @@ jobs:
         run: |
           sudo apt update
           sudo apt install -y ninja-build ccache \
+
+      - name: Fetch missing submodules for PS2
+        run: |
+          rm -rf external/mbedtls external/zlib external/stb external/quirc
+          git clone --depth 1 --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
+          git clone --depth 1 https://github.com/madler/zlib.git external/zlib
+          git clone --depth 1 https://github.com/nothings/stb.git external/stb
+          git clone --depth 1 https://github.com/dlbeer/quirc.git external/quirc
             libgl-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev \
             libxinerama-dev libxss-dev libxtst-dev libasound2-dev
 
