@@ -34,7 +34,7 @@ jobs:
       - name: Fetch missing submodules for PS2
         run: |
           rm -rf external/mbedtls external/zlib external/stb external/quirc
-          git clone --depth 1 --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
+          git clone --depth 1 --recurse-submodules --shallow-submodules --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
           git clone --depth 1 https://github.com/madler/zlib.git external/zlib
           git clone --depth 1 https://github.com/nothings/stb.git external/stb
           git clone --depth 1 https://github.com/dlbeer/quirc.git external/quirc
@@ -679,7 +679,7 @@ jobs:
       - name: Fetch missing submodules for PS2
         run: |
           rm -rf external/mbedtls external/zlib external/stb external/quirc
-          git clone --depth 1 --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
+          git clone --depth 1 --recurse-submodules --shallow-submodules --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
           git clone --depth 1 https://github.com/madler/zlib.git external/zlib
           git clone --depth 1 https://github.com/nothings/stb.git external/stb
           git clone --depth 1 https://github.com/dlbeer/quirc.git external/quirc
@@ -777,7 +777,7 @@ jobs:
       - name: Fetch missing submodules for PS2
         run: |
           rm -rf external/mbedtls external/zlib external/stb external/quirc
-          git clone --depth 1 --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
+          git clone --depth 1 --recurse-submodules --shallow-submodules --branch v3.6.2 https://github.com/Mbed-TLS/mbedtls.git external/mbedtls
           git clone --depth 1 https://github.com/madler/zlib.git external/zlib
           git clone --depth 1 https://github.com/nothings/stb.git external/stb
           git clone --depth 1 https://github.com/dlbeer/quirc.git external/quirc
